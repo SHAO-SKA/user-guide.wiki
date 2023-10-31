@@ -332,3 +332,76 @@ On the other hand, these are some of the optional job parameters:
 For other parameters or more info regarding the above listed parameters, see the `sbatch` manual using the following command or go to the [online manual](https://slurm.schedmd.com/sbatch.html).
 
 
+
+## **Job Script**
+
+A job script is submitted to allocate resources for a job. The previously discussed job parameters and the commands to be used to run the job are placed here.
+
+Here is a sample job script named `job.sbatch` where comments have been included to describe what each block does:
+
+```bash
+#!/bin/bash
+#SBATCH --account=<slurm_group_acct>
+#SBATCH --partition=<partition>
+#SBATCH --nodes=<num_nodes>
+#SBATCH --ntasks=<num_cpus>
+#SBATCH --job-name="<jobname>"
+#SBATCH --output="%x.out"         ## <jobname>.<jobid>.out
+##SBATCH --ntasks-per-node=1      ## optional
+##SBATCH --mem=24G                ## optional: mem per node
+##SBATCH --error="%x.%j.err"      ## optional; better to use --output only
+
+your_program_here
+```
+
+
+
+
+
+## **Job Management**
+
+**Submit Job Script**
+
+It is recommended to submit the job inside the folder containing the job script. It is also recommended that any and all input and/or output files be within the same folder where the job script is located. This is to avoid changing working directories which may result in confusion and possible errors in accessing files/folders. For example, if the job folder is at `/home/username/myjob` where all the necessary input files are stored together with the job script named `job.sbatch`:
+
+```bash
+$ cd /home/username/myjob/
+$ sbatch job.sbatch
+```
+
+
+
+**Show Job Queue**
+
+If no argument is passed, all jobs in the queue will be displayed.
+
+```bash
+$ squeue [-u <username> ] [-p <partition>] [-w <nodelist>]
+```
+
+
+
+**Show Job Parameters**
+
+```bash
+$ scontrol show job <job_id> 
+```
+
+
+
+**Check Node and/or Partition Status**
+
+```bash
+$ sinfo [-p <partition> | -n <nodelist>]
+```
+
+
+
+**Cancel Job(s)**
+
+You may only cancel jobs created under your account.
+
+```bash
+$ scancel <job_id1> [<job_id2> ...]
+```
+
